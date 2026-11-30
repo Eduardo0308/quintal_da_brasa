@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ============================================================
+       QUINTAL DA BRASA · Landing page (projeto conceito)
+       Negócio FICTÍCIO criado para o portfólio.
+       Estrutura:
+         index.html     → conteúdo (textos, seções, imagens)
+         css/style.css  → visual (cores, fontes, layout)
+         js/script.js   → interações (menu, status, formulário)
+         img/           → fotos
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Quintal da Brasa</title>
+
+  <!-- Descrição que aparece no Google e quando o link é compartilhado -->
+  <meta name="description" content="Bar e churrasco ao ar livre em Osasco. Carnes na brasa, chopp gelado e música ao vivo de quinta a domingo.">
+  <meta name="theme-color" content="#1a0f0c">
+
+  <!-- Ícone da aba do navegador -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Endereço oficial da página. TROQUE pelo domínio real quando publicar. -->
+  <link rel="canonical" href="https://www.quintaldabrasa.com.br/">
+
+  <!-- Prévia do link no WhatsApp, Instagram e Facebook (Open Graph).
+       A imagem PRECISA ter o endereço completo (com https://), senão não aparece. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://www.quintaldabrasa.com.br/">
+  <meta property="og:title" content="Quintal da Brasa · bar e churrasco ao ar livre em Osasco">
+  <meta property="og:description" content="Carnes na brasa, chopp gelado e música ao vivo de quinta a domingo.">
+  <meta property="og:image" content="https://www.quintaldabrasa.com.br/img/quintal-varal.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fontes do Google: Shrikhand (letreiro de bar pintado à mão) + Karla (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Link escondido que aparece ao apertar TAB: ajuda quem navega pelo teclado -->
+  <a class="pular" href="#sobre">Pular para o conteúdo</a>
+
+  <!-- ===================== FAIXA "PROJETO CONCEITO" =====================
+       Mostra que este site é um exemplo do SEU trabalho.
+       TROQUE "Rodrigo Gil" pelo nome da marca e o href pelo link do portfólio. -->
+  <div class="conceito">
+    <p>Projeto conceito por <strong>Rodrigo Gil</strong></p>
+    <a href="#" class="conceito__link">Ver portfólio <span aria-hidden="true">→</span></a>
+  </div>
+
+  <!-- ===================== CABEÇALHO (fixo no topo) ===================== -->
+  <header class="topo">
+    <div class="topo__dentro">
+      <a class="logo" href="#inicio" aria-label="Quintal da Brasa, voltar ao início">
+        <svg class="logo__chama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.4-2-1-3 3 1 5 4 5 7a7 7 0 0 1-14 0c0-5 5-7 7-13z"/></svg>
+        Quintal da Brasa
+      </a>
+
+      <!-- Botão do menu: só aparece no celular (o CSS controla isso) -->
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-botao__linhas" aria-hidden="true"></span>
+        <span class="sr">Abrir menu</span>
+      </button>
+
+      <nav id="menu" class="menu" aria-label="Seções do site">
+        <a href="#sobre">Sobre</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#contato">Contato</a>
+        <!-- Troque 5511900000000 pelo WhatsApp real (55 + DDD + número) -->
+        <a class="botao botao--brasa botao--pequeno" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== 1. TOPO / HERO ===================== -->
+    <section id="inicio" class="hero">
+      <!-- A foto vem primeiro no HTML; o CSS decide onde ela aparece.
+           fetchpriority="high" pede ao navegador para carregá-la antes das outras. -->
+      <div class="hero__foto">
+        <img src="img/quintal-varal.jpg" alt="Quintal com mesas de madeira sob um varal de lâmpadas acesas, à noite" width="736" height="1104" fetchpriority="high">
+      </div>
+
+      <div class="hero__texto">
+        <h1>Quintal da Brasa</h1>
+        <p class="hero__frase">O quintal mais animado de Osasco. Churrasco na brasa, chopp gelado e música ao vivo debaixo do varal de luzes.</p>
+        <div class="hero__botoes">
+          <a class="botao botao--brasa" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1c-1-.5-2.5-2-3-3l1-1-1-2z"/></svg>
+            Reservar no WhatsApp
+          </a>
+          <a class="botao botao--contorno" href="#cardapio">Ver cardápio</a>
+        </div>
+
+        <!-- Painel "Hoje": o JavaScript preenche com o status e o show do dia -->
+        <aside class="hoje" aria-live="polite">
+          <p class="hoje__status"><span class="hoje__ponto" aria-hidden="true"></span><span id="status-texto">Ter a dom, a partir das 17h</span></p>
+          <p class="hoje__show"><span class="hoje__rotulo" id="rotulo-show">Hoje no palco:</span> <span id="show-hoje">confira a agenda</span></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== 2. SOBRE ===================== -->
+    <section id="sobre" class="faixa sobre">
+      <div class="dentro sobre__grade">
+        <div>
+          <h2>Um quintal de verdade, no meio da cidade</h2>
+          <p>O Quintal da Brasa nasceu da vontade de juntar o que a gente mais gosta: carne boa na brasa, chopp trincando e uma roda de música no fim de tarde.</p>
+          <p>Mesas ao ar livre, árvores, varal de luzes e aquele clima de churrasco na casa de amigo. Chega cedo para pegar o happy hour e fica para o show.</p>
+        </div>
+
+        <!-- Lista de destaques (dl = lista de definição: termo + descrição) -->
+        <dl class="destaques">
+          <div>
+            <dt><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4 4-7 6-7 10a7 7 0 0 0 14 0c0-4-3-6-7-10z"/><path d="M12 21v-6"/></svg>Ao ar livre</dt>
+            <dd>Quintal arborizado, com cobertura para os dias de chuva.</dd>
+          </div>
+          <div>
+            <dt><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Música ao vivo</dt>
+            <dd>Samba, pagode, sertanejo e MPB de quinta a domingo.</dd>
+          </div>
+          <div>
+            <dt><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10v16H6z"/><path d="M16 8h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/></svg>Happy hour</dt>
+            <dd>Chopp em dobro de terça a sexta, das 17h às 20h.</dd>
+          </div>
+          <div>
+            <dt><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="2"/><circle cx="16" cy="7" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M12 12c-3 0-5 3-5 5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2c0-2-2-5-5-5z"/></svg>Pet friendly</dt>
+            <dd>Seu cachorro é bem-vindo na área externa.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== 3. CARDÁPIO (estilo lousa) ===================== -->
+    <section id="cardapio" class="faixa lousa">
+      <div class="dentro">
+        <div class="cardapio__topo">
+          <div class="titulo-secao">
+            <h2>Cardápio</h2>
+            <p>Carne escolhida no dia e assada no carvão, sem pressa. Estes são os destaques da casa (preços de exemplo).</p>
+          </div>
+          <!-- loading="lazy": a foto só carrega quando a pessoa rola até perto dela -->
+          <img class="cardapio__foto" src="img/brasa.jpg" alt="Carnes assando na grelha sobre brasas acesas" width="736" height="736" loading="lazy">
+        </div>
+
+        <div class="cardapio">
+          <!-- Cada coluna é uma categoria. Para adicionar um prato,
+               copie um <li> inteiro e troque o nome, a descrição e o preço. -->
+          <div class="categoria">
+            <h3>Na brasa</h3>
+            <ul>
+              <li><span class="item">Picanha na tábua</span><span class="preco">R$ 119</span><small>500 g, farofa, vinagrete e pão de alho</small></li>
+              <li><span class="item">Costela fogo de chão</span><span class="preco">R$ 89</span><small>12 horas no fogo, com mandioca</small></li>
+              <li><span class="item">Linguiça artesanal</span><span class="preco">R$ 39</span><small>Com cebola tostada e pão</small></li>
+              <li><span class="item">Coração de frango</span><span class="preco">R$ 34</span><small>Espetinhos com limão</small></li>
+              <li><span class="item">Queijo coalho com mel</span><span class="preco">R$ 29</span><small>Quatro espetos</small></li>
+            </ul>
+          </div>
+          <div class="categoria">
+            <h3>Petiscos</h3>
+            <ul>
+              <li><span class="item">Torresmo de rolo</span><span class="preco">R$ 36</span><small>Pururuca, com limão e pimenta</small></li>
+              <li><span class="item">Mandioca frita</span><span class="preco">R$ 28</span><small>Com maionese da casa</small></li>
+              <li><span class="item">Bolinho de feijoada</span><span class="preco">R$ 34</span><small>Oito unidades, com couve crocante</small></li>
+              <li><span class="item">Pastel de carne seca</span><span class="preco">R$ 32</span><small>Seis unidades</small></li>
+              <li><span class="item">Espeto de cogumelos <span class="selo">veg</span></span><span class="preco">R$ 32</span><small>Shimeji e paris na brasa, com manteiga de ervas</small></li>
+            </ul>
+          </div>
+          <div class="categoria">
+            <h3>Para beber</h3>
+            <ul>
+              <li><span class="item">Chopp pilsen</span><span class="preco">R$ 12</span><small>300 ml, tirado na hora</small></li>
+              <li><span class="item">Chopp de vinho</span><span class="preco">R$ 15</span><small>300 ml</small></li>
+              <li><span class="item">Caipirinha</span><span class="preco">R$ 24</span><small>Limão, morango ou maracujá</small></li>
+              <li><span class="item">Gin tônica</span><span class="preco">R$ 32</span><small>Com especiarias</small></li>
+              <li><span class="item">Refrigerante ou suco</span><span class="preco">R$ 9</span><small>Lata ou copo de 400 ml</small></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- <details> é um bloco que abre e fecha sozinho, sem precisar de JavaScript -->
+        <details class="cardapio-completo">
+          <summary>Ver cardápio completo</summary>
+          <div class="cardapio">
+            <div class="categoria">
+              <h3>Sem carne</h3>
+              <ul>
+                <li><span class="item">Abobrinha na brasa <span class="selo">veg</span></span><span class="preco">R$ 26</span><small>Com queijo de cabra e mel</small></li>
+                <li><span class="item">Milho na manteiga <span class="selo">veg</span></span><span class="preco">R$ 18</span><small>Duas espigas</small></li>
+                <li><span class="item">Salada da horta <span class="selo">veg</span></span><span class="preco">R$ 28</span><small>Folhas, tomate assado e castanhas</small></li>
+                <li><span class="item">Farofa de banana <span class="selo">veg</span></span><span class="preco">R$ 16</span><small>Acompanhamento</small></li>
+              </ul>
+            </div>
+            <div class="categoria">
+              <h3>Acompanhamentos</h3>
+              <ul>
+                <li><span class="item">Arroz biro-biro</span><span class="preco">R$ 22</span><small>Com bacon, ovo e batata palha</small></li>
+                <li><span class="item">Vinagrete da casa</span><span class="preco">R$ 12</span><small>Tomate, cebola e pimentão</small></li>
+                <li><span class="item">Pão de alho</span><span class="preco">R$ 14</span><small>Quatro unidades</small></li>
+                <li><span class="item">Mandioca cozida</span><span class="preco">R$ 20</span><small>Na manteiga de garrafa</small></li>
+              </ul>
+            </div>
+            <div class="categoria">
+              <h3>Sobremesas</h3>
+              <ul>
+                <li><span class="item">Abacaxi na brasa</span><span class="preco">R$ 22</span><small>Com canela e sorvete de creme</small></li>
+                <li><span class="item">Pudim de leite</span><span class="preco">R$ 18</span><small>Fatia generosa</small></li>
+                <li><span class="item">Brownie com sorvete</span><span class="preco">R$ 24</span><small>Servido quente</small></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== 3b. FAIXA DO HAPPY HOUR ===================== -->
+    <section class="faixa happy" aria-labelledby="happy-titulo">
+      <div class="dentro happy__grade">
+        <img class="happy__foto" src="img/chopp.jpg" alt="Chopp sendo tirado na torneira, com a espuma escorrendo pelo copo" width="420" height="600" loading="lazy">
+        <div>
+          <h2 id="happy-titulo">Chopp em dobro</h2>
+          <p class="happy__quando">Terça a sexta, das 17h às 20h</p>
+          <p>Pediu um, vem dois. Vale para o pilsen de 300 ml, no balcão ou na mesa. Chega cedo que o quintal enche.</p>
+          <a class="botao botao--escuro" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Quero%20reservar%20para%20o%20happy%20hour." target="_blank" rel="noopener">Reservar para o happy hour</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. AGENDA ===================== -->
+    <section id="agenda" class="faixa agenda">
+      <div class="dentro agenda__grade">
+        <div class="agenda__lado">
+          <div class="titulo-secao">
+            <h2>Agenda da semana</h2>
+            <p>Couvert artístico de R$ 15 nos dias de show.</p>
+          </div>
+          <img class="agenda__foto" src="img/musica-ao-vivo.jpg" alt="Banda tocando ao vivo para o público, sob luzes penduradas" width="736" height="920" loading="lazy">
+        </div>
+
+        <!-- A lista é montada pelo JavaScript a partir dos dados em js/script.js
+             (assim o horário e a agenda ficam escritos em um lugar só). -->
+        <ol class="programacao" id="programacao"></ol>
+      </div>
+    </section>
+
+    <!-- ===================== 5. FOTOS (varal de fotos) ===================== -->
+    <section id="fotos" class="faixa fotos">
+      <div class="dentro">
+        <div class="titulo-secao">
+          <h2>O clima do quintal</h2>
+          <p>No celular, arraste para o lado para ver todas.</p>
+        </div>
+      </div>
+
+      <!-- As fotos ficam "penduradas" num fio, como num varal.
+           O fio é um SVG esticado; cada foto tem um prendedor feito no CSS. -->
+      <div class="varal">
+        <svg class="varal__fio" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1 Q50 9 100 1"/></svg>
+        <ul class="varal__fotos">
+          <li><figure><img src="img/mesas-jardim.jpg" alt="Mesas no jardim iluminado à noite" width="736" height="1102" loading="lazy"><figcaption>Mesas no jardim</figcaption></figure></li>
+          <li><figure><img src="img/grelha.jpg" alt="Carne sendo virada com pegador na grelha" width="736" height="1104" loading="lazy"><figcaption>Direto da grelha</figcaption></figure></li>
+          <li><figure><img src="img/deck.jpg" alt="Deck com sofás e luzes penduradas ao entardecer" width="236" height="354" loading="lazy"><figcaption>Deck do fim de tarde</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 5b. AVALIAÇÕES =====================
+         Num cliente real: copie avaliações verdadeiras do Google (com autorização)
+         e atualize a nota e o número de avaliações. -->
+    <section class="faixa avaliacoes" aria-labelledby="aval-titulo">
+      <div class="dentro">
+        <div class="avaliacoes__topo">
+          <h2 id="aval-titulo">Quem vem, volta</h2>
+          <p class="nota">
+            <span class="nota__numero">4,8</span>
+            <span class="estrelas" role="img" aria-label="4,8 de 5 estrelas">
+              <svg viewBox="0 0 120 24" aria-hidden="true"><defs><clipPath id="nota-clip"><rect width="115" height="24"/></clipPath></defs><g fill="#4a2c20"><use href="#estrela"/><use href="#estrela" x="24"/><use href="#estrela" x="48"/><use href="#estrela" x="72"/><use href="#estrela" x="96"/></g><g fill="#ffc857" clip-path="url(#nota-clip)"><path id="estrela" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/><use href="#estrela" x="24"/><use href="#estrela" x="48"/><use href="#estrela" x="72"/><use href="#estrela" x="96"/></g></svg>
+            </span>
+            <span class="nota__fonte">640 avaliações no Google (exemplo)</span>
+          </p>
+        </div>
+
+        <ul class="depoimentos">
+          <li>
+            <blockquote>“Picanha no ponto certo e o samba de quinta é sensacional. Virou nosso lugar fixo.”</blockquote>
+            <p>Camila R. <span>· Google</span></p>
+          </li>
+          <li>
+            <blockquote>“Fui no happy hour com o pessoal do trabalho e ficamos até o show. Chopp sempre gelado.”</blockquote>
+            <p>Diego M. <span>· Google</span></p>
+          </li>
+          <li>
+            <blockquote>“Levei meu cachorro e fomos superbem recebidos. O quintal à noite é lindo.”</blockquote>
+            <p>Patrícia S. <span>· Google</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 6. LOCALIZAÇÃO, HORÁRIO E CONTATO ===================== -->
+    <section id="contato" class="faixa contato">
+      <div class="dentro contato__grade">
+        <div class="onde">
+          <h2>Venha pro quintal</h2>
+          <address>
+            Rua das Brasas, 123, Centro<br>
+            Osasco, SP (endereço fictício)
+          </address>
+          <!-- Link para o Google Maps: troque o texto depois de "query=" pelo endereço real -->
+          <!-- MAPA: só carrega quando a pessoa toca no botão.
+               Isso deixa a página mais rápida (o mapa do Google é pesado).
+               TROQUE "Osasco%20SP" pelo endereço real nos dois links. -->
+          <div class="mapa" id="mapa" data-src="https://www.google.com/maps?q=Osasco%20SP&output=embed">
+            <button class="mapa__botao" type="button">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Mostrar mapa
+            </button>
+          </div>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&query=Osasco%20SP" target="_blank" rel="noopener">Abrir no Google Maps</a>
+
+          <h3>Horário</h3>
+          <!-- Tabela montada pelo JavaScript (dados em js/script.js) -->
+          <table class="horario"><tbody id="tabela-horario"></tbody></table>
+
+          <p class="telefone">WhatsApp: (11) 90000-0000 <small>(número de exemplo)</small></p>
+        </div>
+
+        <!-- FORMULÁRIO DE RESERVA
+             "novalidate" desliga as mensagens padrão do navegador,
+             porque o JavaScript mostra mensagens próprias, em português. -->
+        <!-- O formulário envia para o Formspree, que manda tudo por e-mail para o bar.
+             TROQUE "SEU_ID" pelo código que o Formspree mostra depois de criar o formulário.
+             Enquanto estiver "SEU_ID", o site funciona em modo demonstração (não envia). -->
+        <form class="reserva" id="form-reserva" action="https://formspree.io/f/SEU_ID" method="POST" novalidate>
+          <h3>Pedir reserva</h3>
+          <p class="reserva__dica">Preencha e a gente confirma pelo WhatsApp.</p>
+
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" maxlength="60" required>
+            <p class="erro" id="erro-nome"></p>
+          </div>
+
+          <div class="campo">
+            <label for="whats">WhatsApp</label>
+            <input id="whats" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="16" required>
+            <p class="erro" id="erro-whats"></p>
+          </div>
+
+          <div class="campo-duplo">
+            <div class="campo">
+              <label for="data">Dia</label>
+              <input id="data" name="data" type="date" required>
+              <p class="erro" id="erro-data"></p>
+            </div>
+            <div class="campo">
+              <label for="pessoas">Pessoas</label>
+              <select id="pessoas" name="pessoas">
+                <option>2</option><option>3</option><option selected>4</option><option>5</option>
+                <option>6</option><option>8</option><option>10</option><option>Mais de 10</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="obs">Observação <span class="opcional">(opcional)</span></label>
+            <textarea id="obs" name="obs" rows="3" maxlength="300" placeholder="Aniversário, mesa perto do palco..."></textarea>
+          </div>
+
+          <!-- Campo "armadilha" contra robôs de spam: pessoas não veem, robôs preenchem -->
+          <input type="text" name="_gotcha" class="armadilha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <button class="botao botao--brasa botao--largo" type="submit" id="botao-enviar">Enviar pedido de reserva</button>
+          <p class="erro erro--envio" id="erro-envio" role="alert"></p>
+
+          <!-- Mensagem de sucesso: fica escondida até o envio dar certo -->
+          <div class="sucesso" id="sucesso" hidden>
+            <p><strong>Pedido enviado!</strong> <span id="sucesso-texto"></span></p>
+            <a class="link" id="sucesso-link" href="#" target="_blank" rel="noopener">Prefere confirmar agora? Fale no WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="dentro rodape__grade">
+      <p class="logo">Quintal da Brasa</p>
+      <p>Rua das Brasas, 123, Centro, Osasco, SP<br>(11) 90000-0000 · @quintaldabrasa</p>
+      <p class="rodape__aviso">Projeto conceito de Rodrigo Gil: negócio, endereço, preços, avaliações e contatos são fictícios. Fotos ilustrativas. © <span id="ano">2026</span></p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante de WhatsApp -->
+  <a class="whats-flutuante" id="whats-flutuante" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1c-1-.5-2.5-2-3-3l1-1-1-2z"/></svg>
+  </a>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
