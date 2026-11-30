@@ -152,8 +152,8 @@
   const flutuante = document.querySelector("#whats-flutuante");
   const observadorTopo = new IntersectionObserver(([entrada]) => {
     flutuante.classList.toggle("visivel", !entrada.isIntersecting);
-  }, { threshold: 0.15 });
-  observadorTopo.observe(document.querySelector(".hero__botoes"));
+  });
+  observadorTopo.observe(document.querySelector(".hero")); // enquanto qualquer parte do topo aparece, fica escondido
 
   /* ---------- 5. MAPA SOB DEMANDA ---------- */
   const mapa = document.querySelector("#mapa");

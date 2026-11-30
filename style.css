@@ -44,6 +44,8 @@
 }
 
 html {
+  -webkit-tap-highlight-color: transparent;   /* tira o "flash" cinza ao tocar no celular */
+  -webkit-text-size-adjust: 100%;             /* celular deitado não aumenta a letra sozinho */
   scroll-behavior: smooth;     /* rolagem suave ao clicar no menu */
   scroll-padding-top: 76px;    /* não deixa o cabeçalho fixo cobrir o título */
 }
@@ -72,6 +74,13 @@ h3 { font-size: 1.5rem; }
 p { margin: 0 0 1em; }
 
 img, svg { display: block; max-width: 100%; }
+
+/* Toques no celular: clique na hora (sem esperar o "toque duplo")
+   e sem selecionar o texto do botão ao segurar o dedo */
+a, button, summary, select, label { touch-action: manipulation; }
+button, .botao, summary, .menu-botao, .whats-flutuante {
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
 img { height: auto; }   /* mantém a proporção mesmo com width/height no HTML */
 
 a { color: inherit; }
@@ -135,7 +144,7 @@ html { scrollbar-color: var(--linha) var(--fundo); }
 .botao--largo { width: 100%; }
 
 /* Hover só em aparelhos com mouse (evita o hover "grudado" no celular) */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .botao--brasa:hover { background: var(--brasa-forte); }
   .botao--contorno:hover { border-color: var(--lampada); color: var(--lampada); }
 }
@@ -204,7 +213,7 @@ html { scrollbar-color: var(--linha) var(--fundo); }
 .hero { position: relative; display: grid; }
 
 .hero__foto {
-  height: min(64svh, 560px);   /* svh = altura real da tela do celular, sem a barra do navegador */
+  height: min(54svh, 500px);   /* svh = altura real da tela do celular, sem a barra do navegador */
   overflow: hidden;
   /* mask-image: deixa a parte de baixo da foto transparente, "derretendo" no fundo */
   -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 98%);
@@ -231,7 +240,7 @@ html { scrollbar-color: var(--linha) var(--fundo); }
 }
 
 .hero h1 {
-  font-size: clamp(3.1rem, 11vw, 6rem);
+  font-size: clamp(2.6rem, min(11vw, 13svh), 6rem);   /* svh: não fica gigante com o celular deitado */
   color: var(--lampada);
   margin-bottom: 0.2em;
   line-height: 1.02;
@@ -313,7 +322,7 @@ html { scrollbar-color: var(--linha) var(--fundo); }
 .happy__quando { font-weight: 700; font-size: 1.2rem; }
 .happy p { max-width: 44ch; }
 .botao--escuro { background: var(--fundo); color: var(--lampada); margin-top: 8px; }
-@media (hover: hover) { .botao--escuro:hover { background: #3a2018; } }
+@media (hover: hover) and (pointer: fine) { .botao--escuro:hover { background: #3a2018; } }
 
 /* ---------- 9. AGENDA ---------- */
 .agenda { background: var(--tijolo); }
@@ -388,7 +397,7 @@ html { scrollbar-color: var(--linha) var(--fundo); }
 .varal li:nth-child(1) figure { --giro: -3deg; }
 .varal li:nth-child(2) figure { --giro: 1.5deg; }
 .varal li:nth-child(3) figure { --giro: -1.5deg; }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .varal figure:hover { transform: rotate(0deg) translateY(-4px); }
 }
 .varal img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1px; }
@@ -502,7 +511,7 @@ textarea:focus { outline: none; border-color: var(--lampada); }
 }
 .whats-flutuante.visivel { opacity: 1; transform: none; pointer-events: auto; }
 .whats-flutuante svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-@media (hover: hover) { .whats-flutuante.visivel:hover { transform: scale(1.06); } }
+@media (hover: hover) and (pointer: fine) { .whats-flutuante.visivel:hover { transform: scale(1.06); } }
 
 /* ============================================================
    TELAS MAIORES
@@ -527,23 +536,32 @@ textarea:focus { outline: none; border-color: var(--lampada); }
   }
   .menu a:not(.botao) { padding: 6px 0; font-size: .98rem; }
   .menu .botao { margin-top: 0; }
-  @media (hover: hover) { .menu a:not(.botao):hover { color: var(--lampada); } }
+  @media (hover: hover) and (pointer: fine) { .menu a:not(.botao):hover { color: var(--lampada); } }
 
-  /* Hero em duas colunas: texto | foto */
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(calc(100svh - 64px), 820px); }
+  /* Hero em duas colunas: texto | foto.
+     A altura acompanha a tela (descontando faixa + cabeçalho, ~102px),
+     mas nunca fica menor que 560px nem maior que 900px. */
+  .hero {
+    /* 3 colunas: margem (igual à das outras seções) | texto | foto */
+    grid-template-columns: max(var(--lado), calc((100% - var(--largura)) / 2)) minmax(0, 1fr) min(50%, 960px);
+    height: clamp(560px, calc(100svh - 102px), 900px);
+  }
   .hero__foto {
-    grid-column: 2; grid-row: 1; height: auto;
+    grid-column: 3; grid-row: 1; height: auto;
+    position: relative;   /* a foto preenche a coluna sem esticar a altura do hero */
     -webkit-mask-image: linear-gradient(to right, transparent, #000 30%);
     mask-image: linear-gradient(to right, transparent, #000 30%);
   }
+  .hero__foto img { position: absolute; inset: 0; }
   .hero__texto {
-    grid-column: 1 / 3; grid-row: 1; align-self: center;
-    margin-top: 0; padding-block: 48px;
-    /* alinha o texto com o conteúdo das outras seções (que tem largura máxima) */
-    padding-left: max(var(--lado), calc((100% - var(--largura)) / 2));
-    padding-right: 50%;
+    grid-column: 2; grid-row: 1; align-self: center;
+    margin-top: 0; padding-block: 32px;
+    padding-left: 0; padding-right: 24px;
   }
-  .hero h1 { font-size: clamp(3.5rem, 7vw, 6rem); }
+  /* O título cresce com a largura, mas também respeita telas baixas (notebook 768px) */
+  .hero h1 { font-size: clamp(3.5rem, min(7vw, 11svh), 6.5rem); }
+  .hero h1 { max-width: 6.5em; }   /* quebra sempre em 2 linhas, mesmo em telas enormes */
+  .hero__frase { max-width: 38ch; }
 
   .cardapio__topo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
   .happy__grade { grid-template-columns: 360px minmax(0, 1fr); gap: 64px; }
@@ -591,7 +609,7 @@ textarea:focus { outline: none; border-color: var(--lampada); }
 .cardapio-completo summary::after { content: "+"; font-size: 1.3rem; line-height: 1; transition: transform .25s ease; }
 .cardapio-completo[open] summary::after { transform: rotate(45deg); }
 .cardapio-completo[open] summary { margin-bottom: 32px; }
-@media (hover: hover) { .cardapio-completo summary:hover { border-color: var(--lampada); color: var(--lampada); } }
+@media (hover: hover) and (pointer: fine) { .cardapio-completo summary:hover { border-color: var(--lampada); color: var(--lampada); } }
 
 /* Avaliações */
 .avaliacoes__topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 36px; }
@@ -640,6 +658,12 @@ textarea:focus { outline: none; border-color: var(--lampada); }
 @media (min-width: 900px) {
   .depoimentos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .nota__fonte { width: auto; }
+}
+
+/* Telas muito largas (monitor Full HD ou maior): conteúdo um pouco mais largo */
+@media (min-width: 1800px) {
+  :root { --largura: 1360px; }
+  body { font-size: 18px; }
 }
 
 /* Quem pediu menos movimento no sistema não vê animações */
